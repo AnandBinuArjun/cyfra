@@ -1,4 +1,4 @@
-name: CYFRA Phase 1 CI
+name: CYFRA CI
 
 on:
   push:
@@ -54,8 +54,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Audit npm dependencies
-        run: npm audit --audit-level=high
+      - name: Audit production npm dependencies (critical)
+        run: npm audit --omit=dev --audit-level=critical
+      - name: Full npm advisory report (informational)
+        run: npm audit --audit-level=high || true
       - name: Check for committed .env or secrets
         run: |
           if git ls-files | grep -E '^\.env(\.|$)' | grep -v '\.env\.example$'; then

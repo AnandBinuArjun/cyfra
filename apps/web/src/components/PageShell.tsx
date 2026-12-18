@@ -1,0 +1,55 @@
+import React from "react";
+import Link from "next/link";
+import { Breadcrumb, type BreadcrumbItem, StatusChip, type StatusTone } from "@cyfra/ui";
+
+export interface PageHeaderProps {
+  breadcrumbs: BreadcrumbItem[];
+  eyebrow: string;
+  eyebrowTone?: StatusTone;
+  title: string;
+  description: string;
+  actions?: React.ReactNode;
+}
+
+export function PageHeader({
+  breadcrumbs,
+  eyebrow,
+  eyebrowTone = "neutral",
+  title,
+  description,
+  actions,
+}: PageHeaderProps) {
+  return (
+    <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#F5F7FA]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      />
+      <div className="relative mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <Breadcrumb
+          items={breadcrumbs}
+          renderLink={(item, className) => (
+            <Link href={item.href ?? "/"} className={className}>
+              {item.label}
+            </Link>
+          )}
+        />
+        <div className="mt-6 max-w-3xl">
+          <StatusChip tone={eyebrowTone}>{eyebrow}</StatusChip>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#091426] sm:text-4xl lg:text-5xl lg:leading-[1.12]">
+            {title}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-[#475569] sm:text-lg">
+            {description}
+          </p>
+          {actions ? <div className="mt-8 flex flex-wrap gap-4">{actions}</div> : null}
+        </div>
+      </div>
+    </section>
+  );
+}

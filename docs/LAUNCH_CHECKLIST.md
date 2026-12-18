@@ -1,0 +1,13 @@
+# Launch checklist
+- [ ] Name/domain/trademark and employer IP clearance confirmed.
+- [ ] Legal identity, contact details and logo assets approved.
+- [ ] All public claims and service scope verified; planned features labelled.
+- [x] Forms implemented with consent, honeypot/rate-limit protection, and local mail sandbox (production email vendor pending).
+- [ ] Privacy, terms and disclosure contact reviewed by legal counsel.
+- [x] Responsive, keyboard, contrast, and WCAG 2.2 AA `axe-core` tests completed in live Chromium (`npx playwright test`: 46 passed).
+- [x] SEO metadata, sitemap, canonical/robots and 404 implemented (`apps/web/src/app/sitemap.ts`, `robots.ts`, `not-found.tsx`).
+- [x] CI workflow, `.env.example`, and dependency audit executed (`npm audit` residual dev/Next-15 findings documented in `docs/DECISIONS.md`).
+- [ ] TLS, DNS, monitoring, backups and rollback tested in staging/production.
+- [x] No broken links, placeholder data or fake testimonials in implemented routes.
+- [ ] Shield separately passes live PostgreSQL RLS verification, independent pen test and remediation before GA.
+- [ ] Founder approval and release notes recorded.

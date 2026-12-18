@@ -1,0 +1,28 @@
+{
+  "name": "cyfra-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CYFRA corporate website and Phase 1 lead service",
+  "workspaces": [
+    "apps/web",
+    "apps/shield",
+    "packages/ui"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=apps/web run dev",
+    "dev:shield": "npm --workspace=apps/shield run dev -- -p 3001",
+    "build": "npm --workspace=packages/ui run build && npm --workspace=apps/web run build && npm --workspace=apps/shield run build",
+    "lint": "npm --workspace=packages/ui run lint && npm --workspace=apps/web run lint && npm --workspace=apps/shield run lint",
+    "typecheck": "npm --workspace=packages/ui run typecheck && npm --workspace=apps/web run typecheck && npm --workspace=apps/shield run typecheck",
+    "test:unit": "npm --workspace=packages/ui run test && npm --workspace=apps/web run test && npm --workspace=apps/shield run test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^9.39.5",
+    "vitest": "^2.1.9"
+  }
+}

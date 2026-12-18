@@ -1,0 +1,15 @@
+# Production reverse proxy configuration with automatic TLS for cyfra.abarjun.online
+cyfra.abarjun.online {
+  encode zstd gzip
+  reverse_proxy web:3000
+}
+
+shield.cyfra.abarjun.online {
+  encode zstd gzip
+  reverse_proxy shield:3001
+}
+
+api.cyfra.abarjun.online {
+  encode zstd gzip
+  reverse_proxy api:8000
+}

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Next.js & build outputs
+apps/web/.next/
+apps/web/out/
+apps/shield/.next/
+apps/shield/out/
+packages/ui/dist/
+coverage/
+playwright-report/
+test-results/
+
+# Local environment & runtime artifacts
+.env
+.env.local
+.env.*.local
+*.db
+*.sqlite
+*.sqlite3
+.sandbox-mail/
+
+# OS & editor
+.DS_Store
+Thumbs.db

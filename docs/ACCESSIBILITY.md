@@ -1,0 +1,2 @@
+# Accessibility
+Target WCAG 2.2 AA. Semantic headings/landmarks, skip link, keyboard navigation, visible unobscured focus, contrast 4.5:1 normal text and 3:1 large text/UI where applicable, labelled inputs, error summaries, live announcements, reduced motion, reflow at 320 CSS px, meaningful alt text, captions/transcripts. Ensure target size requirements and accessible authentication. Test keyboard, screen reader, zoom, mobile and automated axe; automated score alone is not conformance. Record exceptions and fix blockers before launch.

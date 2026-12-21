@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Dialog } from "@cyfra/ui";
 import { MEGA_MENU_GROUPS, type MegaMenuGroup } from "@/lib/site-config";
 import { CyfraLogo } from "./CyfraLogo";
@@ -17,7 +16,6 @@ const PRIMARY_NAV_IDS = new Set([
 ]);
 
 export function SiteHeader() {
-  const pathname = usePathname();
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -48,12 +46,6 @@ export function SiteHeader() {
         i.group.toLowerCase().includes(q)
     );
   }, [allSearchItems, searchQuery]);
-
-  useEffect(() => {
-    setOpenMenuId(null);
-    setMobileOpen(false);
-    setSearchOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

@@ -81,6 +81,45 @@ export function AdminLeadsClient() {
     }
   }
 
+  async function exportLeadsCsv() {
+    setError(null);
+    try {
+      const res = await fetch(`${API_BASE}/admin/leads/export`, {
+        headers: buildHeaders(),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { message?: string };
+        throw new Error(body.message ?? "Export requires security_admin role.");
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cyfra-leads-export.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Export failed.");
+    }
+  }
+
+  async function deleteLead(id: string) {
+    setError(null);
+    try {
+      const res = await fetch(`${API_BASE}/admin/leads/${id}`, {
+        method: "DELETE",
+        headers: buildHeaders(),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { message?: string };
+        throw new Error(body.message ?? "Delete requires security_admin role.");
+      }
+      await loadLeads();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Delete failed.");
+    }
+  }
+
   return (
     <section className="mx-auto max-w-[1440px] space-y-8 px-4 py-12 sm:px-6 lg:px-8">
       <div>
@@ -136,9 +175,19 @@ export function AdminLeadsClient() {
             <option value="archived">archived</option>
           </Select>
         </FormField>
-        <Button type="submit" variant="primary" loading={loading}>
-          Load leads
-        </Button>
+        <div className="flex gap-2">
+          <Button type="submit" variant="primary" loading={loading}>
+            Load leads
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => void exportLeadsCsv()}
+            disabled={!token}
+          >
+            Export CSV
+          </Button>
+        </div>
       </form>
 
       {loaded && leads.length === 0 ? (
@@ -159,6 +208,7 @@ export function AdminLeadsClient() {
                 <th className="px-4 py-3">Interest</th>
                 <th className="px-4 py-3">Marketing</th>
                 <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E2E8F0] bg-white">
@@ -183,6 +233,15 @@ export function AdminLeadsClient() {
                       <option value="contacted">contacted</option>
                       <option value="archived">archived</option>
                     </Select>
+                  </td>
+                  <td className="px-4 py-3">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => void deleteLead(lead.id)}
+                    >
+                      Delete
+                    </Button>
                   </td>
                 </tr>
               ))}

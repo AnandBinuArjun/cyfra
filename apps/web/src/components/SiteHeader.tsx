@@ -159,12 +159,20 @@ export function SiteHeader() {
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search CYFRA"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#E2E8F0] px-3 text-sm font-semibold text-[#091426] transition-colors duration-150 hover:bg-[#F6F8FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1755B8]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[6px] border border-[#E2E8F0] px-3 text-sm font-semibold text-[#091426] transition-colors duration-150 hover:bg-[#F6F8FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1755B8]"
           >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              className="h-4 w-4"
+            >
+              <circle cx="9" cy="9" r="5.5" />
+              <path d="M13.5 13.5L17 17" strokeLinecap="round" />
+            </svg>
             <span className="hidden sm:inline">Search</span>
-            <span className="sm:hidden" aria-hidden="true">
-              ?
-            </span>
           </button>
 
           <Link
@@ -244,21 +252,26 @@ export function SiteHeader() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="max-h-[82vh] overflow-y-auto border-t border-[#E2E8F0] bg-white px-5 py-6 lg:hidden"
+          className="h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#E2E8F0] bg-white px-5 py-6 lg:hidden"
         >
-          <div className="flex flex-col gap-5">
-            {MEGA_MENU_GROUPS.map((group) => (
-              <div key={group.id} className="border-b border-[#E2E8F0] pb-4 last:border-b-0">
-                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#B51235]">
-                  {group.label}
-                </p>
-                <ul className="mt-2 flex flex-col gap-1">
+          <div className="flex flex-col gap-3">
+            {MEGA_MENU_GROUPS.map((group, idx) => (
+              <details
+                key={group.id}
+                open={idx < 2}
+                className="rounded-[8px] border border-[#E2E8F0] bg-[#F6F8FB] px-4 py-2"
+              >
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between font-mono text-xs font-bold uppercase tracking-wider text-[#B51235]">
+                  <span>{group.label}</span>
+                  <span aria-hidden="true" className="text-[#475569]">+</span>
+                </summary>
+                <ul className="mt-1 flex flex-col gap-1 pb-2">
                   {group.items.map((item) => (
                     <li key={item.href + item.label}>
                       <Link
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className="flex min-h-[44px] items-center justify-between rounded-[6px] px-2 py-2 text-sm font-semibold text-[#091426] hover:bg-[#F6F8FB] hover:text-[#1755B8]"
+                        className="flex min-h-[44px] items-center justify-between rounded-[6px] px-2 py-2 text-sm font-semibold text-[#091426] hover:bg-white hover:text-[#1755B8]"
                       >
                         <span>{item.label}</span>
                         {item.badge ? (
@@ -270,12 +283,12 @@ export function SiteHeader() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </details>
             ))}
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[6px] bg-[#B51235] px-5 py-3 text-sm font-semibold text-white hover:bg-[#94102C]"
+              className="mt-2 inline-flex min-h-[48px] w-full items-center justify-center rounded-[6px] bg-[#B51235] px-5 py-3 text-sm font-semibold text-white hover:bg-[#94102C]"
             >
               Speak to an Expert
             </Link>

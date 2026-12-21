@@ -7,7 +7,6 @@ import {
   IndustryShowcase,
   ShieldProductShowcase,
 } from "@/components/HomeInteractiveSections";
-import { IsometricSecuritySculpture } from "@/components/IsometricSecuritySculpture";
 import { RESOURCE_ARTICLES } from "@/lib/phase2-content";
 import { CORE_PRODUCTS } from "@/lib/products-catalog";
 
@@ -82,7 +81,13 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <IsometricSecuritySculpture />
+            <div className="relative overflow-hidden rounded-[16px] bg-white">
+              <img
+                src="/images/hero-sculpture.jpg"
+                alt="Three-dimensional interlocking architectural cybersecurity sculpture in optical glass, matte white ceramic, royal blue, and crimson"
+                className="h-auto w-full object-contain brightness-[1.03] contrast-[1.02] mix-blend-multiply"
+              />
+            </div>
           </div>
         </div>
       </section>

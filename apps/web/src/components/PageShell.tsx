@@ -30,7 +30,7 @@ export function PageHeader({
           backgroundSize: "48px 48px",
         }}
       />
-      <div className="relative mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="relative mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-16 lg:py-16">
         <Breadcrumb
           items={breadcrumbs}
           renderLink={(item, className) => (

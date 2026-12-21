@@ -20,7 +20,7 @@ export function CyfraLogo({ size = "md", href = "/" }: CyfraLogoProps) {
       <img
         src="/images/cyfra-original.jpeg"
         alt="CYFRA interlocking hexagonal emblem and wordmark"
-        className={`${dims.img} shrink-0 object-contain mix-blend-multiply`}
+        className={`${dims.img} shrink-0 object-contain brightness-[1.03] contrast-[1.08] mix-blend-multiply`}
       />
       <span className="sr-only">CYFRA — Engineering Digital Resilience</span>
     </span>

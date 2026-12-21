@@ -4,28 +4,61 @@
   --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
   --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --cyfra-crimson: #b51235;
-  --cyfra-blue: #1755b8;
-  --cyfra-navy: #091426;
-  --cyfra-bg: #ffffff;
-  --cyfra-surface: #f5f7fa;
-  --cyfra-text: #475569;
-  --cyfra-border: #e2e8f0;
+
+  /* Primary Brand */
+  --brand-crimson: #b51235;
+  --brand-crimson-hover: #94102c;
+  --brand-crimson-soft: #fff1f4;
+
+  --brand-blue: #1755b8;
+  --brand-blue-hover: #12469a;
+  --brand-blue-soft: #eef4ff;
+
+  --brand-navy: #091426;
+  --brand-navy-light: #11213b;
+
+  /* Neutrals */
+  --background: #ffffff;
+  --background-secondary: #f6f8fb;
+  --background-tertiary: #eff3f8;
+
+  --foreground: #091426;
+  --text-primary: #101828;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Semantic */
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --information: #1755b8;
+
+  /* Legacy aliases */
+  --cyfra-crimson: var(--brand-crimson);
+  --cyfra-blue: var(--brand-blue);
+  --cyfra-navy: var(--brand-navy);
+  --cyfra-bg: var(--background);
+  --cyfra-surface: var(--background-secondary);
+  --cyfra-text: var(--text-secondary);
+  --cyfra-border: var(--border-default);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--cyfra-bg);
-    color: var(--cyfra-navy);
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
   body {
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
     font-size: 1rem;
-    line-height: 1.65;
-    background-color: var(--cyfra-bg);
-    color: var(--cyfra-text);
+    line-height: 1.6;
+    background-color: var(--background);
+    color: var(--text-secondary);
     overflow-x: hidden;
   }
 
@@ -36,18 +69,26 @@
   h5,
   h6 {
     font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
-    color: var(--cyfra-navy);
-    letter-spacing: -0.025em;
+    color: var(--foreground);
+    letter-spacing: -0.03em;
   }
 
   h1 {
-    font-size: clamp(2.25rem, 4vw, 4rem);
+    font-size: clamp(2.25rem, 4.2vw, 4.25rem);
     line-height: 1.08;
+    font-weight: 700;
   }
 
   h2 {
-    font-size: clamp(1.875rem, 2.8vw, 2.75rem);
+    font-size: clamp(1.875rem, 3vw, 3rem);
     line-height: 1.15;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    line-height: 1.2;
+    font-weight: 600;
   }
 
   code,

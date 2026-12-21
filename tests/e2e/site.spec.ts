@@ -26,7 +26,7 @@ const KEY_ROUTES = [
   "/legal/terms",
 ];
 
-const VIEWPORTS = [320, 375, 390, 768, 1024, 1280, 1440, 1920, 2560];
+const VIEWPORTS = [320, 360, 375, 390, 414, 768, 1024, 1280, 1440, 1920, 2560];
 
 test.describe("CYFRA Public Website E2E & Accessibility", () => {
   for (const route of KEY_ROUTES) {
@@ -42,7 +42,7 @@ test.describe("CYFRA Public Website E2E & Accessibility", () => {
     });
   }
 
-  test("has no horizontal overflow across responsive viewports", async ({ page }) => {
+  test("has no horizontal overflow across 11 responsive viewports", async ({ page }) => {
     for (const width of VIEWPORTS) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
@@ -60,6 +60,7 @@ test.describe("CYFRA Public Website E2E & Accessibility", () => {
     await servicesBtn.focus();
     await servicesBtn.click();
     await expect(page.getByRole("link", { name: /web application vapt/i })).toBeVisible();
+    await page.screenshot({ path: "tests/e2e/screenshots/megamenu-desktop.png" });
     await page.keyboard.press("Escape");
     await expect(page.getByRole("link", { name: /web application vapt/i })).not.toBeVisible();
   });
@@ -92,13 +93,28 @@ test.describe("CYFRA Public Website E2E & Accessibility", () => {
     }
   });
 
-  test("captures desktop and mobile visual baseline screenshots", async ({ page }) => {
+  test("captures required desktop and mobile visual QA screenshots", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/");
-    await page.screenshot({ path: "tests/e2e/screenshots/home-desktop-1440.png", fullPage: false });
+    const desktopCaptures: Array<[string, string]> = [
+      ["/", "home-desktop-1440.png"],
+      ["/guard", "guard-desktop.png"],
+      ["/guard/web-app-vapt", "service-vapt-desktop.png"],
+      ["/shield", "shield-desktop.png"],
+      ["/academy", "academy-desktop.png"],
+      ["/resources", "resources-desktop.png"],
+      ["/company", "company-desktop.png"],
+      ["/contact", "contact-desktop.png"],
+      ["/trust", "trust-desktop.png"],
+    ];
+    for (const [route, file] of desktopCaptures) {
+      await page.goto(route);
+      await page.screenshot({ path: `tests/e2e/screenshots/${file}` });
+    }
 
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/");
-    await page.screenshot({ path: "tests/e2e/screenshots/home-mobile-375.png", fullPage: false });
+    await page.screenshot({ path: "tests/e2e/screenshots/home-mobile-375.png" });
+    await page.getByRole("button", { name: /open navigation menu/i }).click();
+    await page.screenshot({ path: "tests/e2e/screenshots/mobile-drawer.png" });
   });
 });

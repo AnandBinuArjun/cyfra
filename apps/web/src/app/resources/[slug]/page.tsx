@@ -4,10 +4,6 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageShell";
 import { RESOURCE_ARTICLES } from "@/lib/phase2-content";
 
-export function generateStaticParams() {
-  return Object.keys(RESOURCE_ARTICLES).map((slug) => ({ slug }));
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -57,7 +53,10 @@ export default async function ResourceArticlePage({
             ))}
           </ul>
         </div>
-        <Link href="/resources" className="inline-block text-sm font-semibold text-[#1755B8] hover:underline">
+        <Link
+          href="/resources"
+          className="inline-block text-sm font-semibold text-[#1755B8] hover:underline"
+        >
           &larr; Back to all resources
         </Link>
       </article>

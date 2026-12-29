@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import type { Metadata } from "next";
 import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   },
   title: {
     default: "CYFRA | Engineering Digital Resilience",
-    template: "%s | CYFRA",
+    template: "%s",
   },
   description:
     "Practitioner-led cybersecurity services, education, and compliance readiness for Indian SMEs and mid-market organisations. Protect. Empower. Innovate.",
@@ -43,24 +44,26 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const dynamic = "force-dynamic";
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = (await cookies()).get("cyfra-theme")?.value === "dark" ? "dark" : "light";
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "CYFRA",
     url: SITE_URL,
-    description:
-      "Enterprise cybersecurity services, education, and compliance readiness software.",
+    description: "Enterprise cybersecurity services, education, and compliance readiness software.",
   };
 
   return (
-    <html lang="en">
+    <html lang="en" data-theme={theme}>
       <body className="flex min-h-screen flex-col bg-white text-[#475569] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <SiteHeader />
+        <SiteHeader initialTheme={theme} />
         <main id="main-content" className="flex-1">
           {children}
         </main>

@@ -1,3 +1,4 @@
+import { SectionArt } from "./SectionArt";
 import React from "react";
 import Link from "next/link";
 import { Breadcrumb, type BreadcrumbItem, StatusChip, type StatusTone } from "@cyfra/ui";
@@ -20,7 +21,7 @@ export function PageHeader({
   actions,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#F5F7FA]">
+    <section className="section-header relative overflow-hidden border-b border-[#E2E8F0] bg-[#F5F7FA]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-40"
@@ -31,6 +32,7 @@ export function PageHeader({
         }}
       />
       <div className="relative mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-16 lg:py-16">
+        <SectionArt education={eyebrow.includes("Academy")} />
         <Breadcrumb
           items={breadcrumbs}
           renderLink={(item, className) => (
@@ -39,14 +41,12 @@ export function PageHeader({
             </Link>
           )}
         />
-        <div className="mt-6 max-w-3xl">
+        <div className="section-copy mt-6 max-w-3xl">
           <StatusChip tone={eyebrowTone}>{eyebrow}</StatusChip>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#091426] sm:text-4xl lg:text-5xl lg:leading-[1.12]">
             {title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#475569] sm:text-lg">
-            {description}
-          </p>
+          <p className="mt-4 text-base leading-relaxed text-[#475569] sm:text-lg">{description}</p>
           {actions ? <div className="mt-8 flex flex-wrap gap-4">{actions}</div> : null}
         </div>
       </div>

@@ -4,10 +4,6 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageShell";
 import { INDUSTRIES } from "@/lib/phase2-content";
 
-export function generateStaticParams() {
-  return Object.keys(INDUSTRIES).map((slug) => ({ slug }));
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -19,11 +15,7 @@ export async function generateMetadata({
   return { title: `${item.name} Security | CYFRA`, description: item.summary };
 }
 
-export default async function IndustryPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const item = INDUSTRIES[slug];
   if (!item) notFound();

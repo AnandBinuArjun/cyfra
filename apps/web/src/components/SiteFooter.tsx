@@ -3,12 +3,12 @@ import { CyfraLogo } from "./CyfraLogo";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#091426] text-[#E2E8F0]">
+    <footer className="bg-[#061126] text-[#E2E8F0]">
       {/* Section 20: Final Enterprise Conversion Banner */}
-      <div className="border-b border-[#1E293B]">
+      <div className="bg-[#1551C2]">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 lg:flex-row lg:items-center lg:px-16">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-white">
               Protect &bull; Empower &bull; Innovate
             </p>
             <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
@@ -17,7 +17,7 @@ export function SiteFooter() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-[6px] bg-[#B51235] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#94102C]"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-[6px] bg-white px-6 py-3 text-sm font-semibold text-[#1551C2] hover:bg-[#EFF5FF]"
           >
             Speak to a Cybersecurity Expert
           </Link>
@@ -28,7 +28,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-16">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-3">
-            <div className="inline-block rounded-[8px] bg-white p-1">
+            <div className="inline-block">
               <CyfraLogo size="md" />
             </div>
             <p className="mt-4 text-xs leading-relaxed text-[#CBD5E1]">
@@ -97,7 +97,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[#1E293B] pt-6 text-xs text-[#CBD5E1] sm:flex-row sm:items-center">
-          <p>&copy; 2026 CYFRA. All rights reserved. Legal entity details pending founder confirmation.</p>
+          <p>&copy; 2026 CYFRA. All rights reserved.</p>
           <p>Do not submit credentials, secrets, or sensitive evidence via public forms.</p>
         </div>
       </div>

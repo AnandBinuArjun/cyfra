@@ -15,7 +15,14 @@ const PRIMARY_NAV_IDS = new Set([
   "company",
 ]);
 
-export function SiteHeader() {
+export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" }) {
+  const [theme, setTheme] = useState(initialTheme);
+  function toggleTheme() {
+    const next = theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    document.cookie = `cyfra-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    setTheme(next);
+  }
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -25,15 +32,12 @@ export function SiteHeader() {
 
   const primaryGroups = useMemo(
     () => MEGA_MENU_GROUPS.filter((g) => PRIMARY_NAV_IDS.has(g.id)),
-    []
+    [],
   );
 
   const allSearchItems = useMemo(
-    () =>
-      MEGA_MENU_GROUPS.flatMap((g) =>
-        g.items.map((item) => ({ ...item, group: g.label }))
-      ),
-    []
+    () => MEGA_MENU_GROUPS.flatMap((g) => g.items.map((item) => ({ ...item, group: g.label }))),
+    [],
   );
 
   const filteredSearch = useMemo(() => {
@@ -43,7 +47,7 @@ export function SiteHeader() {
       (i) =>
         i.label.toLowerCase().includes(q) ||
         i.description.toLowerCase().includes(q) ||
-        i.group.toLowerCase().includes(q)
+        i.group.toLowerCase().includes(q),
     );
   }, [allSearchItems, searchQuery]);
 
@@ -73,50 +77,27 @@ export function SiteHeader() {
     };
   }, []);
 
-  const activeGroup: MegaMenuGroup | undefined = primaryGroups.find(
-    (g) => g.id === openMenuId
-  );
+  const activeGroup: MegaMenuGroup | undefined = primaryGroups.find((g) => g.id === openMenuId);
 
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md transition-all duration-150"
+      className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white backdrop-blur-md transition-all duration-150"
     >
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
-      {/* Utility Navigation Bar */}
-      <div className="hidden bg-[#091426] text-xs text-[#E2E8F0] lg:block">
-        <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
-          <p className="font-mono text-[11px] tracking-wider text-[#CBD5E1]">
-            CYFRA &bull; PROTECT &bull; EMPOWER &bull; INNOVATE
-          </p>
-          <div className="flex items-center gap-5">
-            <Link href="/trust" className="hover:text-white hover:underline">
-              Trust Centre
-            </Link>
-            <Link href="/resources" className="hover:text-white hover:underline">
-              Resources
-            </Link>
-            <Link href="/contact" className="hover:text-white hover:underline">
-              Support
-            </Link>
-            <span className="font-mono text-[11px] text-[#94A3B8]">EN (IN)</span>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation Bar */}
       <div
         className={[
-          "mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 transition-all duration-150 sm:px-6 lg:px-10",
+          "frame flex items-center justify-between gap-1 transition-all duration-150",
           scrolled ? "h-16" : "h-20",
         ].join(" ")}
       >
         <CyfraLogo size="md" />
 
-        <nav aria-label="Primary navigation" className="hidden lg:block">
+        <nav aria-label="Primary navigation" className="hidden min-[1140px]:block">
           <ul className="flex items-center gap-1">
             {primaryGroups.map((group) => {
               const isOpen = openMenuId === group.id;
@@ -136,9 +117,7 @@ export function SiteHeader() {
                     ].join(" ")}
                   >
                     <span>{group.label}</span>
-                    <span aria-hidden="true" className="text-[10px]">
-                      {isOpen ? "▲" : "▼"}
-                    </span>
+                    <span aria-hidden="true" className="nav-chevron"></span>
                   </button>
                 </li>
               );
@@ -146,12 +125,12 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search CYFRA"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[6px] border border-[#E2E8F0] px-3 text-sm font-semibold text-[#091426] transition-colors duration-150 hover:bg-[#F6F8FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1755B8]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[6px] px-2 text-sm font-semibold text-[#091426] transition-colors duration-150 hover:bg-[#F6F8FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1755B8]"
           >
             <svg
               aria-hidden="true"
@@ -159,19 +138,48 @@ export function SiteHeader() {
               fill="none"
               stroke="currentColor"
               strokeWidth="1.8"
-              className="h-4 w-4"
+              className="h-5 w-5"
             >
               <circle cx="9" cy="9" r="5.5" />
               <path d="M13.5 13.5L17 17" strokeLinecap="round" />
             </svg>
-            <span className="hidden sm:inline">Search</span>
+          </button>
+          <button
+            type="button"
+            className="theme-control"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Use light mode" : "Use dark mode"}
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              {theme === "light" ? (
+                <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+              ) : (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </>
+              )}
+            </svg>
           </button>
 
           <Link
             href="/contact"
-            className="hidden min-h-[44px] items-center justify-center rounded-[6px] bg-[#B51235] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#94102C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B51235] sm:inline-flex"
+            className="hidden ml-3 min-h-[44px] items-center justify-center rounded-[6px] bg-[#B51235] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#94102C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B51235] sm:inline-flex"
           >
-            Speak to an Expert
+            Contact us{" "}
+            <span className="ml-3 text-lg" aria-hidden="true">
+              ↗
+            </span>
           </Link>
 
           <button
@@ -180,9 +188,15 @@ export function SiteHeader() {
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#CBD5E1] px-3 text-sm font-semibold text-[#091426] hover:bg-[#F6F8FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1755B8] lg:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] px-2 text-sm font-semibold text-[#091426] hover:bg-[#F6F8FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1755B8] min-[1140px]:hidden"
           >
-            {mobileOpen ? "Close" : "Menu"}
+            <svg width="22" height="22" aria-hidden="true">
+              <path
+                d={mobileOpen ? "M4 4L18 18M18 4L4 18" : "M1 5h20M1 11h20M1 17h20"}
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+            </svg>
           </button>
         </div>
       </div>
@@ -191,7 +205,7 @@ export function SiteHeader() {
       {activeGroup ? (
         <div
           id={`megamenu-${activeGroup.id}`}
-          className="hidden border-t border-[#E2E8F0] bg-white shadow-lg transition-all duration-200 lg:block"
+          className="absolute inset-x-0 top-full hidden border-t border-[#E2E8F0] bg-white shadow-lg transition-all duration-200 min-[1140px]:block"
         >
           <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8 px-10 py-8">
             <div className="col-span-4 flex flex-col justify-between border-r border-[#E2E8F0] pr-6">
@@ -199,9 +213,7 @@ export function SiteHeader() {
                 <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#B51235]">
                   {activeGroup.label}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                  {activeGroup.summary}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{activeGroup.summary}</p>
               </div>
               <Link
                 href="/contact"
@@ -229,9 +241,7 @@ export function SiteHeader() {
                       </span>
                     ) : null}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                    {item.description}
-                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#475569]">{item.description}</p>
                 </Link>
               ))}
             </div>
@@ -244,7 +254,7 @@ export function SiteHeader() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#E2E8F0] bg-white px-5 py-6 lg:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[#E2E8F0] bg-white px-5 py-6 min-[1140px]:hidden"
         >
           <div className="flex flex-col gap-3">
             {MEGA_MENU_GROUPS.map((group, idx) => (
@@ -255,7 +265,9 @@ export function SiteHeader() {
               >
                 <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between font-mono text-xs font-bold uppercase tracking-wider text-[#B51235]">
                   <span>{group.label}</span>
-                  <span aria-hidden="true" className="text-[#475569]">+</span>
+                  <span aria-hidden="true" className="text-[#475569]">
+                    +
+                  </span>
                 </summary>
                 <ul className="mt-1 flex flex-col gap-1 pb-2">
                   {group.items.map((item) => (
@@ -282,7 +294,10 @@ export function SiteHeader() {
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex min-h-[48px] w-full items-center justify-center rounded-[6px] bg-[#B51235] px-5 py-3 text-sm font-semibold text-white hover:bg-[#94102C]"
             >
-              Speak to an Expert
+              Contact us{" "}
+              <span className="ml-3 text-lg" aria-hidden="true">
+                ↗
+              </span>
             </Link>
           </div>
         </nav>

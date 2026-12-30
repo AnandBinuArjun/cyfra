@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import Image from "next/image";
+import { BuyerGuide, Proof } from "@/components/BuyerGuide";
+import { pageMeta } from "@/lib/page-meta";
 import { ShieldScene } from "@/components/ShieldScene";
 import Link from "next/link";
 import { StatusChip } from "@cyfra/ui";
@@ -6,11 +8,11 @@ import { IndustryShowcase, ShieldProductShowcase } from "@/components/HomeIntera
 import { RESOURCE_ARTICLES } from "@/lib/phase2-content";
 import { CORE_PRODUCTS } from "@/lib/products-catalog";
 
-export const metadata: Metadata = {
-  title: "CYFRA | Cybersecurity. Engineered for resilience.",
+export const metadata = pageMeta({
+  title: "CYFRA | Application security, cloud reviews and ISO 27001 readiness",
   description:
     "CYFRA helps organisations identify security risks, strengthen compliance and develop cybersecurity capabilities through professional services, technology and education.",
-};
+});
 
 const divisions = [
   [
@@ -21,7 +23,7 @@ const divisions = [
   ],
   [
     "Shield",
-    "Risk & compliance platform",
+    "Compliance platform preview",
     "/shield",
     "M12 2 1 8l11 6 11-6-11-6ZM2 12l10 5.5L22 12M2 16l10 5.5L22 16",
   ],
@@ -68,24 +70,6 @@ function Arrow({ down = false }: { down?: boolean }) {
   );
 }
 
-const METHODOLOGY_STAGES = [
-  { num: "01", title: "Discovery", desc: "Agree on the systems and business risks to review." },
-  {
-    num: "02",
-    title: "Scope Definition",
-    desc: "Define boundaries and get written authorisation.",
-  },
-  { num: "03", title: "Assessment", desc: "Test the agreed systems and document findings." },
-  { num: "04", title: "Validation", desc: "Have a second reviewer check each finding." },
-  {
-    num: "05",
-    title: "Reporting",
-    desc: "Share priorities with leaders and evidence with engineers.",
-  },
-  { num: "06", title: "Remediation", desc: "Help engineers address the root cause." },
-  { num: "07", title: "Retesting", desc: "Verify the fixes after deployment." },
-];
-
 export default function HomePage() {
   const articles = Object.values(RESOURCE_ARTICLES);
   const featuredArticle = articles[0]!;
@@ -98,16 +82,16 @@ export default function HomePage() {
           <div className="message">
             <p className="kicker">Cybersecurity &amp; Software Engineering</p>
             <h1>
-              Cybersecurity.
+              Secure today.
               <br />
-              Engineered for
+              Engineer
               <br />
-              <span>resilience</span>
+              <span>what’s next</span>
               <em>.</em>
             </h1>
             <p className="deck">
-              We help organisations secure their applications, build reliable software and prepare
-              for compliance audits.
+              We test web applications, review cloud access and help your team turn audit gaps into
+              verified fixes.
             </p>
             <div className="actions">
               <Link href="/contact">
@@ -160,7 +144,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* 13. CYFRA Shield Product Showcase */}
+      <Proof />
       <section className="showcase py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
           <div className="max-w-2xl">
@@ -177,7 +161,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 14. CYFRA Academy Section */}
       <section className="academy border-b border-[#E2E8F0] py-16 lg:py-24">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-16">
           <div className="lg:col-span-5">
@@ -206,7 +189,9 @@ export default function HomePage() {
               <p className="mt-2 text-sm text-[#475569]">
                 Web risks, authentication pitfalls, and remediation verification in isolated labs.
               </p>
-              <p className="mt-4 font-mono text-xs text-[#091426]">Workshop waitlist open</p>
+              <p className="mt-4 font-mono text-xs text-[#091426]">
+                Workshop pilot · Dates pending
+              </p>
             </div>
 
             <div className="rounded-[10px] border border-[#E2E8F0] bg-[#F6F8FB] p-6">
@@ -217,13 +202,12 @@ export default function HomePage() {
               <p className="mt-2 text-sm text-[#475569]">
                 Multi-week applied security track with mentor reviews and practical capstone.
               </p>
-              <p className="mt-4 font-mono text-xs text-[#475569]">Pilot waitlist open</p>
+              <p className="mt-4 font-mono text-xs text-[#475569]">Cohort pilot · Dates pending</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 15. Interactive Industry Solutions */}
       <section className="border-b border-[#E2E8F0] bg-[#F6F8FB] py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
           <div className="max-w-2xl">
@@ -238,46 +222,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 16. 7-Stage Security Methodology Timeline */}
-      <section className="border-b border-[#E2E8F0] bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1755B8]">
-                Engagement Lifecycle
-              </p>
-              <h2 className="mt-2 text-[#091426]">A structured approach to security.</h2>
-            </div>
-            <Link
-              href="/guard/methodology"
-              className="text-sm font-semibold text-[#1755B8] hover:underline"
-            >
-              Full methodology &rarr;
-            </Link>
-          </div>
-
-          <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-7 lg:grid-cols-4">
-            {METHODOLOGY_STAGES.map((stage) => (
-              <li
-                key={stage.num}
-                className="rounded-[10px] border border-[#E2E8F0] bg-[#F6F8FB] p-4"
-              >
-                <p className="font-mono text-xs font-bold text-[#B51235]">{stage.num}</p>
-                <h3 className="mt-2 text-sm font-bold text-[#091426]">{stage.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#475569]">{stage.desc}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Software & Platforms Built by CYFRA */}
       <section className="border-b border-[#E2E8F0] bg-[#F6F8FB] py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1755B8]">
-                Built by CYFRA
+                CYFRA Technologies · Project previews
               </p>
               <h2 className="mt-2 text-[#091426]">Software &amp; Security Platforms</h2>
             </div>
@@ -290,14 +240,18 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {CORE_PRODUCTS.map((product) => (
+            {CORE_PRODUCTS.filter((p) =>
+              ["cloud-sentinel", "identity-sentinel", "forensic-nexus"].includes(p.id),
+            ).map((product) => (
               <Link
                 key={product.id}
-                href="/products"
+                href={`/products/${product.id}`}
                 className="group flex flex-col overflow-hidden rounded-[10px] border border-[#E2E8F0] bg-white transition-shadow duration-200 hover:shadow-md"
               >
                 <div className="flex h-44 items-center justify-center bg-[#091426] p-4">
-                  <img
+                  <Image
+                    width={600}
+                    height={420}
                     src={product.image}
                     alt={`${product.name} — ${product.tagline}`}
                     className="max-h-36 w-auto object-contain"
@@ -322,7 +276,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 17. Asymmetric Resources & Research Magazine Layout + Free Tools */}
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -390,6 +343,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <BuyerGuide />
     </div>
   );
 }

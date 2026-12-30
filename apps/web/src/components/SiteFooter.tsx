@@ -32,66 +32,197 @@ export function SiteFooter() {
               <CyfraLogo size="md" />
             </div>
             <p className="mt-4 text-xs leading-relaxed text-[#CBD5E1]">
-              Integrated cybersecurity services, compliance technology, and professional
-              education.
+              Integrated cybersecurity services, compliance technology, and professional education.
             </p>
           </div>
 
           <div className="lg:col-span-2">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">CYFRA</h3>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/company" className="text-[#CBD5E1] hover:text-white hover:underline">About</Link></li>
-              <li><Link href="/careers" className="text-[#CBD5E1] hover:text-white hover:underline">Careers</Link></li>
-              <li><Link href="/contact" className="text-[#CBD5E1] hover:text-white hover:underline">Contact</Link></li>
-              <li><Link href="/partners" className="text-[#CBD5E1] hover:text-white hover:underline">Partnerships</Link></li>
+              <li>
+                <Link href="/company" className="text-[#CBD5E1] hover:text-white hover:underline">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/careers" className="text-[#CBD5E1] hover:text-white hover:underline">
+                  Careers
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-[#CBD5E1] hover:text-white hover:underline">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/partners" className="text-[#CBD5E1] hover:text-white hover:underline">
+                  Partnerships
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Services</h3>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/guard/web-app-vapt" className="text-[#CBD5E1] hover:text-white hover:underline">Application Security</Link></li>
-              <li><Link href="/guard/network-cloud-review" className="text-[#CBD5E1] hover:text-white hover:underline">Cloud Security</Link></li>
-              <li><Link href="/guard/iso-27001-readiness" className="text-[#CBD5E1] hover:text-white hover:underline">Compliance Readiness</Link></li>
-              <li><Link href="/solutions/virtual-ciso" className="text-[#CBD5E1] hover:text-white hover:underline">Security Advisory</Link></li>
+              <li>
+                <Link
+                  href="/guard/web-app-vapt"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Application Security
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guard/network-cloud-review"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Cloud Security
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guard/iso-27001-readiness"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Compliance Readiness
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/solutions/virtual-ciso"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Security Advisory
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="lg:col-span-1">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Products</h3>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/products" className="text-[#CBD5E1] hover:text-white hover:underline">Platforms</Link></li>
-              <li><Link href="/shield" className="text-[#CBD5E1] hover:text-white hover:underline">Shield</Link></li>
-              <li><Link href="/shield/early-access" className="text-[#CBD5E1] hover:text-white hover:underline">Early Access</Link></li>
+              <li>
+                <Link href="/products" className="text-[#CBD5E1] hover:text-white hover:underline">
+                  Platforms
+                </Link>
+              </li>
+              <li>
+                <Link href="/shield" className="text-[#CBD5E1] hover:text-white hover:underline">
+                  Shield
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/shield/early-access"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Early Access
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="lg:col-span-1">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Academy</h3>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/academy" className="text-[#CBD5E1] hover:text-white hover:underline">Programmes</Link></li>
-              <li><Link href="/academy/workshops" className="text-[#CBD5E1] hover:text-white hover:underline">Workshops</Link></li>
-              <li><Link href="/academy/certificate-verification" className="text-[#CBD5E1] hover:text-white hover:underline">Verify ID</Link></li>
+              <li>
+                <Link href="/academy" className="text-[#CBD5E1] hover:text-white hover:underline">
+                  Programmes
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/academy/workshops"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Workshops
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/academy/certificate-verification"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Verify ID
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="lg:col-span-1">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Resources</h3>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/resources" className="text-[#CBD5E1] hover:text-white hover:underline">Guides</Link></li>
-              <li><Link href="/tools/readiness" className="text-[#CBD5E1] hover:text-white hover:underline">Readiness</Link></li>
-              <li><Link href="/tools/exposure" className="text-[#CBD5E1] hover:text-white hover:underline">Exposure</Link></li>
+              <li>
+                <Link href="/labs" className="text-[#CBD5E1] hover:underline">
+                  CYFRA Labs
+                </Link>
+              </li>
+              <li>
+                <Link href="/resources" className="text-[#CBD5E1] hover:text-white hover:underline">
+                  Guides
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/tools/readiness"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Readiness
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/tools/exposure"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Exposure
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Trust</h3>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/trust" className="text-[#CBD5E1] hover:text-white hover:underline">Trust Centre</Link></li>
-              <li><Link href="/trust/security" className="text-[#CBD5E1] hover:text-white hover:underline">Security</Link></li>
-              <li><Link href="/trust/disclosure" className="text-[#CBD5E1] hover:text-white hover:underline">Disclosure</Link></li>
-              <li><Link href="/legal/privacy" className="text-[#CBD5E1] hover:text-white hover:underline">Privacy</Link></li>
-              <li><Link href="/legal/terms" className="text-[#CBD5E1] hover:text-white hover:underline">Terms</Link></li>
+              <li>
+                <Link href="/trust" className="text-[#CBD5E1] hover:text-white hover:underline">
+                  Trust Centre
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/trust/security"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Security
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/trust/disclosure"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Disclosure
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/legal/privacy"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Privacy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/legal/terms"
+                  className="text-[#CBD5E1] hover:text-white hover:underline"
+                >
+                  Terms
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,7 +13,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = SOLUTIONS[slug];
   if (!item) return { title: "Solution Not Found" };
-  return { title: `${item.name} | CYFRA`, description: item.summary };
+  return pageMeta({ title: `${item.name} | CYFRA`, description: item.summary });
 }
 
 export default async function SolutionPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "CYFRA Guard | Security Assessments & Readiness",
   description:
     "Scoped Web Application VAPT, Network & Cloud Review, and ISO 27001 Readiness with written authorisation, evidence-backed reporting, and verification retesting.",
-};
+});
 
 const GUARD_PACKAGES = [
   {
@@ -61,15 +61,15 @@ export default function GuardPage() {
               Scoped engagements with verified retesting
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-              CYFRA does not claim CERT-In empanelment or accredited certification body
-              status unless verified and explicitly published. Written authorisation is
-              mandatory before any active testing.
+              We agree the review boundaries and obtain written authorisation before testing.
+              Readiness reviews help you prepare for an audit. An independent certification body
+              makes the certification decision.
             </p>
             <Link
               href="/guard/methodology"
               className="mt-5 inline-block text-sm font-semibold text-[#1755B8] hover:underline"
             >
-              Read our 7-stage methodology &rarr;
+              Read our assessment methodology &rarr;
             </Link>
           </div>
 
@@ -81,9 +81,7 @@ export default function GuardPage() {
               >
                 <div className="max-w-xl">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold text-[#B51235]">
-                      {pkg.num}.
-                    </span>
+                    <span className="font-mono text-xs font-bold text-[#B51235]">{pkg.num}.</span>
                     <h3 className="text-xl font-bold text-[#091426]">{pkg.title}</h3>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-[#475569]">{pkg.desc}</p>

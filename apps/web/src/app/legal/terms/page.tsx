@@ -1,21 +1,16 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Terms of Use | CYFRA",
-  description:
-    "Website terms of use and service disclaimers for CYFRA Phase 1 public website.",
-};
+  description: "Website terms of use and service disclaimers for CYFRA public website.",
+});
 
 export default function TermsPage() {
   return (
     <div>
       <PageHeader
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Legal" },
-          { label: "Terms of Use" },
-        ]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Legal" }, { label: "Terms of Use" }]}
         eyebrow="Legal &bull; Draft for Review"
         eyebrowTone="neutral"
         title="Terms of Use"
@@ -26,10 +21,10 @@ export default function TermsPage() {
         <div>
           <h2 className="text-xl font-bold text-[#091426]">1. Informational Scope</h2>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-            Content on this site describes CYFRA Guard services, Academy waitlist programs,
-            and planned Shield capabilities. Nothing on this site constitutes legal advice,
-            certification, or a binding service commitment until a formal Statement of Work
-            or Rules of Engagement is executed.
+            Content on this site describes CYFRA Guard services, Academy waitlist programs, and
+            planned Shield capabilities. Nothing on this site constitutes legal advice,
+            certification, or a binding service commitment until a formal Statement of Work or Rules
+            of Engagement is executed.
           </p>
         </div>
 

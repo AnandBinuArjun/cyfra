@@ -1,3 +1,5 @@
+import { IntakeProvider } from "@/components/IntakeMode";
+import { apiOrigin } from "@/lib/intake";
 import { cookies } from "next/headers";
 import type { Metadata } from "next";
 import "@fontsource/manrope/600.css";
@@ -63,11 +65,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <SiteHeader initialTheme={theme} />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <IntakeProvider enabled={!!apiOrigin()}>
+          <SiteHeader initialTheme={theme} />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </IntakeProvider>
       </body>
     </html>
   );

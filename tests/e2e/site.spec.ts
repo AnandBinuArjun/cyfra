@@ -12,6 +12,8 @@ const KEY_ROUTES = [
   "/academy/workshops",
   "/academy/certificate-verification",
   "/products",
+  "/labs",
+  "/products/identity-sentinel",
   "/shield",
   "/shield/early-access",
   "/shield/pricing",
@@ -30,7 +32,9 @@ const VIEWPORTS = [320, 360, 375, 390, 414, 768, 1024, 1280, 1440, 1920, 2560];
 
 test.describe("CYFRA Public Website E2E & Accessibility", () => {
   for (const route of KEY_ROUTES) {
-    test(`renders ${route} with valid heading, metadata, and no axe violations`, async ({ page }) => {
+    test(`renders ${route} with valid heading, metadata, and no axe violations`, async ({
+      page,
+    }) => {
       const response = await page.goto(route);
       expect(response?.status()).toBe(200);
       await expect(page.locator("h1").first()).toBeVisible();
@@ -47,7 +51,7 @@ test.describe("CYFRA Public Website E2E & Accessibility", () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
       );
       expect(overflow, `Horizontal overflow at ${width}px`).toBe(false);
     }
@@ -67,6 +71,17 @@ test.describe("CYFRA Public Website E2E & Accessibility", () => {
 
   test("contact form validates required privacy acknowledgement", async ({ page }) => {
     await page.goto("/contact");
+    if (!process.env.CYFRA_API_ORIGIN) {
+      await expect(page.getByText("Preview only")).toBeVisible();
+      await expect(page.getByLabel(/business email/i)).toHaveCount(0);
+      const download = page.getByRole("button", { name: "Download draft" });
+      await expect(download).toBeDisabled();
+      await page.getByRole("textbox").fill("Plan a cloud review");
+      const saved = page.waitForEvent("download");
+      await download.click();
+      expect((await saved).suggestedFilename()).toBe("CYFRA-brief.txt");
+      return;
+    }
     await page.getByLabel(/full name/i).fill("Ananya Menon");
     await page.getByLabel(/business email/i).fill("ananya@example.in");
     await page.getByLabel(/organisation/i).fill("Kochi FinTech");
@@ -81,8 +96,8 @@ test.describe("CYFRA Public Website E2E & Accessibility", () => {
       await page.goto(startRoute);
       const hrefs = await page.evaluate(() =>
         Array.from(document.querySelectorAll('a[href^="/"]')).map(
-          (a) => a.getAttribute("href") || "/"
-        )
+          (a) => a.getAttribute("href") || "/",
+        ),
       );
       for (const href of hrefs) {
         if (checked.has(href)) continue;

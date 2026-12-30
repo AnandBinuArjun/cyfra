@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { AdminLeadsClient } from "./AdminLeadsClient";
 
@@ -10,5 +11,6 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLeadsPage() {
+  if (process.env.NODE_ENV === "production") notFound();
   return <AdminLeadsClient />;
 }

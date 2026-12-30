@@ -1,5 +1,6 @@
 "use client";
 
+import { CORE_PRODUCTS } from "@/lib/products-catalog";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Dialog } from "@cyfra/ui";
@@ -36,7 +37,15 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
   );
 
   const allSearchItems = useMemo(
-    () => MEGA_MENU_GROUPS.flatMap((g) => g.items.map((item) => ({ ...item, group: g.label }))),
+    () => [
+      ...MEGA_MENU_GROUPS.flatMap((g) => g.items.map((item) => ({ ...item, group: g.label }))),
+      ...CORE_PRODUCTS.map((p) => ({
+        label: p.name,
+        description: p.description,
+        group: "Products",
+        href: "/products/" + p.id,
+      })),
+    ],
     [],
   );
 
@@ -81,6 +90,7 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
 
   return (
     <header
+      data-compact={scrolled}
       ref={headerRef}
       className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white backdrop-blur-md transition-all duration-150"
     >
@@ -128,7 +138,11 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
         <div className="flex items-center gap-1">
           <button
             type="button"
-            onClick={() => setSearchOpen(true)}
+            onClick={() => {
+              setMobileOpen(false);
+              setOpenMenuId(null);
+              setSearchOpen(true);
+            }}
             aria-label="Search CYFRA"
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[6px] px-2 text-sm font-semibold text-[#091426] transition-colors duration-150 hover:bg-[#F6F8FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1755B8]"
           >
@@ -182,6 +196,11 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
             </span>
           </Link>
 
+          {scrolled && !mobileOpen && (
+            <Link href="/contact" className="quick-contact">
+              Contact
+            </Link>
+          )}
           <button
             type="button"
             aria-expanded={mobileOpen}
@@ -323,6 +342,9 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
             className="min-h-[44px] w-full rounded-[6px] border border-[#CBD5E1] px-3.5 py-2 text-sm text-[#091426] focus-visible:outline-2 focus-visible:outline-[#1755B8]"
           />
           <ul className="max-h-72 space-y-1.5 overflow-y-auto">
+            {!filteredSearch.length && (
+              <li role="status">No matches. Try “cloud”, “academy” or “VAPT”.</li>
+            )}
             {filteredSearch.map((item) => (
               <li key={item.href + item.label}>
                 <Link

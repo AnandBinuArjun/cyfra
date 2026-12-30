@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Assessment Methodology | CYFRA Guard",
   description:
     "How CYFRA scopes, authorises, executes, QA-reviews, and retests security engagements.",
-};
+});
 
 const WORKFLOW_STEPS = [
   {

@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Partners | CYFRA",
   description: "Partnering with auditors, vCISOs, and compliance advisors.",
-};
+});
 
 export default function PartnersPage() {
   return (

@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "CYFRA Academy | Practitioner Security Education",
   description:
     "Hands-on cybersecurity workshops and applied cohorts with isolated labs. Join the pilot waitlist.",
-};
+});
 
 export default function AcademyPage() {
   return (
@@ -16,7 +16,7 @@ export default function AcademyPage() {
         eyebrow="CYFRA Academy &bull; Pilot Waitlist"
         eyebrowTone="blue"
         title="Practitioner-led cybersecurity education in isolated labs"
-        description="CYFRA Academy focuses on hands-on defensive and application security skills for engineers, IT teams, and emerging practitioners. Pilot cohorts are currently in waitlist."
+        description="CYFRA Academy focuses on hands-on defensive and application security skills for engineers, IT teams, and emerging practitioners. Pilot dates are still being planned."
         actions={
           <Link
             href="/academy/workshops"
@@ -32,8 +32,8 @@ export default function AcademyPage() {
           <div className="rounded-[12px] border border-[#E2E8F0] p-7">
             <h2 className="text-xl font-bold text-[#091426]">Two-Day Security Workshop</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-              Focused practical training covering web application risks, authentication
-              pitfalls, and secure remediation workflows in disposable, time-limited labs.
+              Focused practical training covering web application risks, authentication pitfalls,
+              and secure remediation workflows in disposable, time-limited labs.
             </p>
             <p className="mt-4 text-xs text-[#475569]">
               Schedule, instructor roster, fee, and refund terms will be published once pilot
@@ -44,12 +44,12 @@ export default function AcademyPage() {
           <div className="rounded-[12px] border border-[#E2E8F0] p-7">
             <h2 className="text-xl font-bold text-[#091426]">Six-Week Practitioner Cohort</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-              Structured multi-week applied security track with mentor reviews and a
-              practical capstone. No guaranteed job placement claims.
+              Structured multi-week applied security track with mentor reviews and a practical
+              capstone. Participation does not guarantee employment.
             </p>
             <p className="mt-4 text-xs text-[#475569]">
-              Hosted LMS and lab environments are isolated from corporate and customer
-              networks and launch in Phase 2 after security review.
+              Hosted LMS and lab environments are isolated from corporate and customer networks and
+              launch after security review.
             </p>
           </div>
         </div>

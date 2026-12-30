@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { Alert } from "@cyfra/ui";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "CYFRA Shield | Planned Compliance & Posture Tracker",
   description:
-    "India-first compliance and security posture tracker for SMEs (planned Phase 2 MVP). Apply for design-partner discovery.",
-};
+    "India-first compliance and security posture tracker for SMEs in development. Apply for design-partner discovery.",
+});
 
 export default function ShieldPage() {
   return (
@@ -30,9 +30,9 @@ export default function ShieldPage() {
 
       <section className="mx-auto max-w-[1440px] space-y-10 px-4 py-14 sm:px-6 lg:px-8">
         <Alert tone="info" title="Development status: Pre-release discovery">
-          CYFRA Shield is not yet a live SaaS product. We are onboarding 3–5 design partners
-          to validate workflows before Phase 2 MVP development, independent penetration
-          testing, and general availability.
+          CYFRA Shield is not yet a live SaaS product. We are looking for design partners to
+          validate workflows before a pilot, independent penetration testing, and general
+          availability.
         </Alert>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -46,8 +46,8 @@ export default function ShieldPage() {
           <div className="rounded-[12px] border border-[#E2E8F0] p-6">
             <h2 className="text-lg font-bold text-[#091426]">Risk Register &amp; Coverage</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-              Separate readiness score from assessment coverage so teams see real progress
-              without implying automated certification.
+              Separate readiness score from assessment coverage so teams see real progress without
+              implying automated certification.
             </p>
           </div>
           <div className="rounded-[12px] border border-[#E2E8F0] p-6">

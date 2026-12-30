@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { Report } from "@/components/Report";
+import { pageMeta } from "@/lib/page-meta";
 import { GuardEnquiryForm } from "@/components/LeadForms";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Network & Cloud Review | CYFRA Guard",
   description:
     "Architecture, IAM, network segmentation, and perimeter configuration review for cloud and hybrid SME infrastructure.",
-};
+});
 
 export default function NetworkCloudReviewPage() {
   return (
@@ -28,7 +29,9 @@ export default function NetworkCloudReviewPage() {
           <div>
             <h2 className="text-xl font-bold text-[#091426]">What We Review</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#475569]">
-              <li>Identity &amp; Access Management (IAM) roles, MFA enforcement, and service accounts</li>
+              <li>
+                Identity &amp; Access Management (IAM) roles, MFA enforcement, and service accounts
+              </li>
               <li>VPC/subnet segmentation, security groups, and public ingress exposure</li>
               <li>Object storage bucket policies, encryption settings, and backup isolation</li>
               <li>Audit logging, alerting coverage, and secrets management practices</li>
@@ -39,10 +42,15 @@ export default function NetworkCloudReviewPage() {
             <h2 className="text-xl font-bold text-[#091426]">Prerequisites &amp; Authorisation</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#475569]">
               Requires read-only audit access or architecture walkthroughs under signed NDA and
-              rules of engagement. Active exploitation is out of scope unless explicitly
-              authorised in writing.
+              rules of engagement. Active exploitation is out of scope unless explicitly authorised
+              in writing.
             </p>
           </div>
+          <Report service="network-cloud-review" />
+          <p>
+            We agree delivery dates after reviewing the scope, access requirements and your release
+            or audit window.
+          </p>
         </div>
 
         <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F5F7FA] p-6 sm:p-8 lg:col-span-5">

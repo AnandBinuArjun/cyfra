@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Careers | CYFRA",
   description: "Practitioner roles and engineering standards at CYFRA.",
-};
+});
 
 export default function CareersPage() {
   return (
@@ -19,8 +19,8 @@ export default function CareersPage() {
       />
       <section className="mx-auto max-w-[1440px] space-y-6 px-4 py-14 sm:px-6 lg:px-8">
         <p className="max-w-2xl text-sm leading-relaxed text-[#475569]">
-          Open roles are published only when headcount is approved. Reach out via our contact
-          page to introduce your work.
+          Open roles are published only when headcount is approved. Reach out via our contact page
+          to introduce your work.
         </p>
         <Link href="/contact" className="text-sm font-semibold text-[#1755B8] hover:underline">
           Contact CYFRA &rarr;

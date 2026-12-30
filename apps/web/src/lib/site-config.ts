@@ -1,3 +1,4 @@
+import { CORE_PRODUCTS } from "./products-catalog";
 export interface NavLinkItem {
   label: string;
   href: string;
@@ -12,7 +13,7 @@ export interface MegaMenuGroup {
   items: NavLinkItem[];
 }
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cyfra.abarjun.online";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cyfra.example";
 export const PRIVACY_VERSION = "2026-12";
 
 export const LAUNCH_ROUTES = [
@@ -26,6 +27,8 @@ export const LAUNCH_ROUTES = [
   "/academy/workshops",
   "/academy/certificate-verification",
   "/products",
+  "/labs",
+  ...CORE_PRODUCTS.map((p) => "/products/" + p.id),
   "/shield",
   "/shield/early-access",
   "/shield/pricing",
@@ -62,6 +65,16 @@ export const MEGA_MENU_GROUPS: MegaMenuGroup[] = [
     summary: "Practitioner-led security aligned to Indian SME and mid-market risk.",
     items: [
       {
+        label: "For SaaS teams",
+        href: "/industries/saas",
+        description: "Prepare for enterprise buyer reviews.",
+      },
+      {
+        label: "For financial services",
+        href: "/industries/fintech",
+        description: "Prioritise identity, access and evidence.",
+      },
+      {
         label: "Application & API Security",
         href: "/guard/web-app-vapt",
         description: "Manual + structured testing for customer portals, SaaS, and APIs.",
@@ -69,7 +82,7 @@ export const MEGA_MENU_GROUPS: MegaMenuGroup[] = [
       {
         label: "ISO 27001 & DPDP Readiness",
         href: "/guard/iso-27001-readiness",
-        description: "Gap reviews and evidence structure without fabricated compliance claims.",
+        description: "Gap reviews and evidence structure for your next audit.",
       },
       {
         label: "Continuous Posture Tracking",
@@ -119,12 +132,13 @@ export const MEGA_MENU_GROUPS: MegaMenuGroup[] = [
       {
         label: "CYFRA Software & Platforms",
         href: "/products",
-        description: "Aegis, ForensicNexus, IdentitySentinel, Cybertrace, NexusOS, CloudSentinel, and more.",
+        description:
+          "Aegis, ForensicNexus, IdentitySentinel, Cybertrace, NexusOS, CloudSentinel, and more.",
       },
       {
         label: "CYFRA Shield Overview",
         href: "/shield",
-        description: "India-first compliance and posture tracker (planned Phase 2 MVP).",
+        description: "India-first compliance and posture tracker (in discovery).",
         badge: "Discovery",
       },
       {
@@ -190,6 +204,11 @@ export const MEGA_MENU_GROUPS: MegaMenuGroup[] = [
     summary: "Practitioner guides, self-check tools, and research.",
     items: [
       {
+        label: "CYFRA Labs",
+        href: "/labs",
+        description: "Free planning tools, worked examples and research.",
+      },
+      {
         label: "Security & Compliance Guides",
         href: "/resources",
         description: "Evidence-based guidance on VAPT, ISO 27001, and DPDP readiness.",
@@ -211,6 +230,11 @@ export const MEGA_MENU_GROUPS: MegaMenuGroup[] = [
     label: "Company",
     summary: "India-first cybersecurity engineering, advisory, and education.",
     items: [
+      {
+        label: "Trust Centre",
+        href: "/trust",
+        description: "Security practices and privacy.",
+      },
       {
         label: "About CYFRA",
         href: "/company",

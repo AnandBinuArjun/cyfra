@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { Alert } from "@cyfra/ui";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Subprocessors | CYFRA Trust",
   description: "Transparent subprocessor disclosure status for CYFRA.",
-};
+});
 
 export default function SubprocessorsPage() {
   return (

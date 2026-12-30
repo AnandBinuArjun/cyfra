@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="font-mono text-sm font-bold text-[#B51235]">404</p>
       <h1 className="mt-3 text-3xl font-extrabold text-[#091426]">Page not found</h1>
       <p className="mx-auto mt-3 max-w-md text-sm text-[#475569]">
-        The requested route is unavailable or not part of the Phase 1 release.
+        This page is unavailable. Search for a service or return to the homepage.
       </p>
       <div className="mt-8 flex justify-center gap-4">
         <Link

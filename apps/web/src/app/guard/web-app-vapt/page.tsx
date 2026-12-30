@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { Report } from "@/components/Report";
+import { pageMeta } from "@/lib/page-meta";
 import { GuardEnquiryForm } from "@/components/LeadForms";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Web Application VAPT | CYFRA Guard",
   description:
     "Scoped web application and API vulnerability assessment and penetration testing with evidence-backed reporting and retest.",
-};
+});
 
 export default function WebAppVaptPage() {
   return (
@@ -29,7 +30,9 @@ export default function WebAppVaptPage() {
             <h2 className="text-xl font-bold text-[#091426]">Scope &amp; Coverage</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#475569]">
               <li>Authentication, session handling, MFA flows, and password reset paths</li>
-              <li>Broken object-level and role-based access control (IDOR / privilege escalation)</li>
+              <li>
+                Broken object-level and role-based access control (IDOR / privilege escalation)
+              </li>
               <li>Injection, SSRF, XSS, CSRF, file upload handling, and business-logic flaws</li>
               <li>HTTP security headers, CORS policy, and API rate-limit resilience</li>
             </ul>
@@ -39,7 +42,9 @@ export default function WebAppVaptPage() {
             <h2 className="text-xl font-bold text-[#091426]">Deliverables &amp; Retest</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#475569]">
               <li>Executive summary for leadership and auditors</li>
-              <li>Technical findings with reproduction steps, evidence, and remediation guidance</li>
+              <li>
+                Technical findings with reproduction steps, evidence, and remediation guidance
+              </li>
               <li>One scoped verification retest window after fixes are deployed</li>
             </ul>
           </div>
@@ -52,6 +57,11 @@ export default function WebAppVaptPage() {
               production test accounts, and rules of engagement are required prior to kickoff.
             </p>
           </div>
+          <Report service="web-app-vapt" />
+          <p>
+            We agree delivery dates after reviewing the scope, access requirements and your release
+            or audit window.
+          </p>
         </div>
 
         <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F5F7FA] p-6 sm:p-8 lg:col-span-5">

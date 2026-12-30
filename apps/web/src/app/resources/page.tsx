@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { StatusChip } from "@cyfra/ui";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Resources | CYFRA",
   description:
     "Practitioner-reviewed guides on Web Application VAPT, ISO 27001 readiness, and DPDP preparation for Indian organisations.",
-};
+});
 
 const GUIDES = [
   {
@@ -47,7 +47,7 @@ export default function ResourcesPage() {
         eyebrow="Practitioner Resources"
         eyebrowTone="blue"
         title="Guides for security, engineering, and compliance leads"
-        description="Direct, evidence-based references reviewed by practitioners. Long-form article CMS routes launch in Phase 2."
+        description="Direct, evidence-based references reviewed by practitioners."
       />
 
       <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
@@ -63,10 +63,11 @@ export default function ResourcesPage() {
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">{guide.summary}</p>
               </div>
               <div className="mt-6 border-t border-[#E2E8F0] pt-4 flex items-center justify-between">
-                <span className="font-mono text-xs text-[#475569]">
-                  Reviewed {guide.reviewed}
-                </span>
-                <Link href={guide.href} className="text-sm font-semibold text-[#1755B8] hover:underline">
+                <span className="font-mono text-xs text-[#475569]">Reviewed {guide.reviewed}</span>
+                <Link
+                  href={guide.href}
+                  className="text-sm font-semibold text-[#1755B8] hover:underline"
+                >
                   {guide.cta} &rarr;
                 </Link>
               </div>

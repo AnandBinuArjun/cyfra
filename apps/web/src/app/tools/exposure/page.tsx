@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { Alert } from "@cyfra/ui";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Exposure & Perimeter Checklist | CYFRA Tools",
   description:
     "Authorised perimeter exposure checklist and DNS ownership verification prerequisites for CYFRA Shield.",
-};
+});
 
 const CHECKS = [
   "Verify SPF, DKIM, and DMARC records on your primary business domain.",
@@ -32,9 +32,9 @@ export default function ExposureToolPage() {
       />
       <section className="mx-auto max-w-4xl space-y-6 px-4 py-14 sm:px-6 lg:px-8">
         <Alert tone="warning" title="No unauthenticated public scanning">
-          CYFRA does not provide arbitrary public target scanning. Verified-domain passive
-          checks run only inside authenticated CYFRA Shield organisations after DNS TXT
-          ownership verification.
+          CYFRA does not provide arbitrary public target scanning. Verified-domain passive checks
+          run only inside authenticated CYFRA Shield organisations after DNS TXT ownership
+          verification.
         </Alert>
         <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-6">
           <h2 className="text-lg font-bold text-[#091426]">Baseline Perimeter Checks</h2>

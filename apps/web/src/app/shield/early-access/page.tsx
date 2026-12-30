@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { ShieldEarlyAccessForm } from "@/components/LeadForms";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Shield Early Access | CYFRA",
   description:
     "Apply to join CYFRA Shield as a design partner for ISO 27001 and DPDP readiness workflows.",
-};
+});
 
 export default function ShieldEarlyAccessPage() {
   return (
@@ -20,7 +20,7 @@ export default function ShieldEarlyAccessPage() {
         eyebrow="Design-Partner Discovery"
         eyebrowTone="navy"
         title="Apply for CYFRA Shield Early Access"
-        description="We are partnering with 3–5 Indian SMEs and compliance owners to shape our Phase 2 compliance posture tracker."
+        description="Help shape how Shield handles evidence, risk ownership and reporting for small teams."
       />
 
       <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8">

@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { SectionArt } from "./SectionArt";
 import React from "react";
 import Link from "next/link";
@@ -22,6 +23,37 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <section className="section-header relative overflow-hidden border-b border-[#E2E8F0] bg-[#F5F7FA]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: breadcrumbs
+              .filter((b, i) => b.href || i === breadcrumbs.length - 1)
+              .map((b, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: b.label,
+                item: b.href ? new URL(b.href, SITE_URL).href : undefined,
+              })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+      {eyebrow === "Guard Package" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Service",
+              name: title,
+              description,
+              provider: { "@type": "Organization", name: "CYFRA" },
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-40"

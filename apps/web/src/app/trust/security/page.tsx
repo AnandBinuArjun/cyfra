@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { PageHeader } from "@/components/PageShell";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Security Architecture | CYFRA Trust",
-  description:
-    "Overview of CYFRA's tenant isolation, RLS, upload quarantine, and SSRF controls.",
-};
+  description: "Overview of CYFRA's tenant isolation, RLS, upload quarantine, and SSRF controls.",
+});
 
 export default function TrustSecurityPage() {
   return (
@@ -25,15 +24,15 @@ export default function TrustSecurityPage() {
         <div className="rounded-[12px] border border-[#E2E8F0] p-6">
           <h2 className="text-lg font-bold text-[#091426]">Tenant Isolation &amp; RLS</h2>
           <p className="mt-2 text-sm text-[#475569]">
-            Shield enforces membership verification, composite tenant foreign keys, and
-            PostgreSQL Row-Level Security (`FORCE ROW LEVEL SECURITY`) on tenant tables.
+            Shield enforces membership verification, composite tenant foreign keys, and PostgreSQL
+            Row-Level Security (`FORCE ROW LEVEL SECURITY`) on tenant tables.
           </p>
         </div>
         <div className="rounded-[12px] border border-[#E2E8F0] p-6">
           <h2 className="text-lg font-bold text-[#091426]">Upload Quarantine &amp; SSRF Guards</h2>
           <p className="mt-2 text-sm text-[#475569]">
-            Evidence uploads are MIME-restricted, checksummed, and quarantined without
-            execution. Domain scans require ownership verification and block private/metadata IPs.
+            Evidence uploads are MIME-restricted, checksummed, and quarantined without execution.
+            Domain scans require ownership verification and block private/metadata IPs.
           </p>
         </div>
       </section>

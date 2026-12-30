@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,7 +13,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = RESOURCE_ARTICLES[slug];
   if (!article) return { title: "Guide Not Found" };
-  return { title: `${article.title} | CYFRA`, description: article.summary };
+  return pageMeta({ title: `${article.title} | CYFRA`, description: article.summary });
 }
 
 export default async function ResourceArticlePage({
@@ -26,6 +27,18 @@ export default async function ResourceArticlePage({
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: article.title,
+            description: article.summary,
+            author: { "@type": "Organization", name: article.author },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHeader
         breadcrumbs={[
           { label: "Home", href: "/" },

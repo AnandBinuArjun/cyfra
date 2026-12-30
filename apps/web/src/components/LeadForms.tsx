@@ -1,12 +1,12 @@
 "use client";
 
+import { useIntake, LocalBrief } from "./IntakeMode";
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { Alert, Button, Checkbox, FormField, Input, Select, Textarea } from "@cyfra/ui";
 import { PRIVACY_VERSION } from "@/lib/site-config";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api/v1";
+const API_BASE = "/api/v1";
 
 interface ReceiptState {
   receiptId: string;
@@ -28,7 +28,7 @@ function makeIdempotencyKey(): string {
 async function submitToApi(
   endpoint: string,
   payload: Record<string, unknown>,
-  idempotencyKey: string
+  idempotencyKey: string,
 ): Promise<ReceiptState> {
   const res = await fetch(`${API_BASE}${endpoint}`, {
     method: "POST",
@@ -60,13 +60,17 @@ async function submitToApi(
 
 export function GuardEnquiryForm({
   defaultInterest = "web-app-vapt",
+  product,
 }: {
-  defaultInterest?: "web-app-vapt" | "network-cloud-review" | "iso-27001-readiness" | "general-advisory";
+  product?: string;
+  defaultInterest?:
+    "web-app-vapt" | "network-cloud-review" | "iso-27001-readiness" | "general-advisory";
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [organisation, setOrganisation] = useState("");
   const [interest, setInterest] = useState(defaultInterest);
+  const [timing, setTiming] = useState("");
   const [scopeSummary, setScopeSummary] = useState("");
   const [privacyAck, setPrivacyAck] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
@@ -75,7 +79,9 @@ export function GuardEnquiryForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<ReceiptState | null>(null);
-  const keyRef = useRef<string>(makeIdempotencyKey());
+  const keyRef = useRef(makeIdempotencyKey());
+  if (!useIntake())
+    return <LocalBrief subject={product ? product + " briefing" : "consultation brief"} />;
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -99,13 +105,19 @@ export function GuardEnquiryForm({
           email,
           organisation,
           interest,
-          scope_summary: scopeSummary,
+          scope_summary: [
+            product && "Product briefing — " + product,
+            timing && "Preferred timing — " + timing,
+            scopeSummary,
+          ]
+            .filter(Boolean)
+            .join("\n"),
           privacy_acknowledged: privacyAck,
           privacy_version: PRIVACY_VERSION,
           marketing_opt_in: marketingOptIn,
           website,
         },
-        keyRef.current
+        keyRef.current,
       );
       setReceipt(result);
       keyRef.current = makeIdempotencyKey();
@@ -129,7 +141,7 @@ export function GuardEnquiryForm({
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-5">
       {error ? (
         <Alert tone="error" title="Please review your submission">
           {error}
@@ -176,19 +188,25 @@ export function GuardEnquiryForm({
           />
         </FormField>
 
-        <FormField id="guard-interest" label="Service interest" required>
-          <Select
-            id="guard-interest"
-            name="interest"
-            value={interest}
-            onChange={(e) => setInterest(e.target.value as typeof interest)}
-          >
-            <option value="web-app-vapt">Web Application VAPT</option>
-            <option value="network-cloud-review">Network &amp; Cloud Review</option>
-            <option value="iso-27001-readiness">ISO 27001 Readiness</option>
-            <option value="general-advisory">General Security Advisory</option>
-          </Select>
-        </FormField>
+        {product ? (
+          <p>
+            Product briefing for <strong>{product}</strong>
+          </p>
+        ) : (
+          <FormField id="guard-interest" label="Service interest" required>
+            <Select
+              id="guard-interest"
+              name="interest"
+              value={interest}
+              onChange={(e) => setInterest(e.target.value as typeof interest)}
+            >
+              <option value="web-app-vapt">Web Application VAPT</option>
+              <option value="network-cloud-review">Network &amp; Cloud Review</option>
+              <option value="iso-27001-readiness">ISO 27001 Readiness</option>
+              <option value="general-advisory">General Security Advisory</option>
+            </Select>
+          </FormField>
+        )}
       </div>
 
       <FormField
@@ -199,6 +217,7 @@ export function GuardEnquiryForm({
       >
         <Textarea
           id="guard-scope"
+          maxLength={1780}
           name="scope_summary"
           required
           value={scopeSummary}
@@ -207,6 +226,18 @@ export function GuardEnquiryForm({
         />
       </FormField>
 
+      <FormField
+        id="consultation-timing"
+        label="Preferred consultation time"
+        hint="Optional. Include your time zone. A request does not reserve a slot."
+      >
+        <Input
+          id="consultation-timing"
+          value={timing}
+          maxLength={120}
+          onChange={(e) => setTiming(e.target.value)}
+        />
+      </FormField>
       {/* Honeypot field for bot mitigation */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="guard-website">Website</label>
@@ -253,7 +284,8 @@ export function GuardEnquiryForm({
 export function AcademyWaitlistForm({
   defaultCourse = "two-day-security-workshop",
 }: {
-  defaultCourse?: "two-day-security-workshop" | "six-week-practitioner-cohort" | "corporate-team-training";
+  defaultCourse?:
+    "two-day-security-workshop" | "six-week-practitioner-cohort" | "corporate-team-training";
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -267,7 +299,8 @@ export function AcademyWaitlistForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<ReceiptState | null>(null);
-  const keyRef = useRef<string>(makeIdempotencyKey());
+  const keyRef = useRef(makeIdempotencyKey());
+  if (!useIntake()) return <LocalBrief subject="Academy request" />;
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -292,7 +325,7 @@ export function AcademyWaitlistForm({
           marketing_opt_in: marketingOptIn,
           website,
         },
-        keyRef.current
+        keyRef.current,
       );
       setReceipt(result);
       keyRef.current = makeIdempotencyKey();
@@ -309,14 +342,15 @@ export function AcademyWaitlistForm({
         <p>{receipt.message}</p>
         <p className="mt-2 font-mono text-xs">Reference ID: {receipt.receiptId}</p>
         <p className="mt-2 text-xs">
-          Cohort dates, capacity, and refund terms will be shared for confirmation before any enrolment or fee.
+          Cohort dates, capacity, and refund terms will be shared for confirmation before any
+          enrolment or fee.
         </p>
       </Alert>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-5">
       {error ? (
         <Alert tone="error" title="Please review your submission">
           {error}
@@ -431,7 +465,8 @@ export function ShieldEarlyAccessForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<ReceiptState | null>(null);
-  const keyRef = useRef<string>(makeIdempotencyKey());
+  const keyRef = useRef(makeIdempotencyKey());
+  if (!useIntake()) return <LocalBrief subject="Shield request" />;
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -460,7 +495,7 @@ export function ShieldEarlyAccessForm() {
           marketing_opt_in: marketingOptIn,
           website,
         },
-        keyRef.current
+        keyRef.current,
       );
       setReceipt(result);
       keyRef.current = makeIdempotencyKey();
@@ -477,14 +512,15 @@ export function ShieldEarlyAccessForm() {
         <p>{receipt.message}</p>
         <p className="mt-2 font-mono text-xs">Reference ID: {receipt.receiptId}</p>
         <p className="mt-2 text-xs">
-          CYFRA Shield is in design-partner discovery (3–5 initial partners). No live SaaS tenant is provisioned automatically.
+          CYFRA Shield is in design-partner discovery (3–5 initial partners). No live SaaS tenant is
+          provisioned automatically.
         </p>
       </Alert>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-5">
       {error ? (
         <Alert tone="error" title="Please review your submission">
           {error}

@@ -10,7 +10,7 @@ from app.followup import queue_followup
 
 @pytest.mark.asyncio
 async def test_offline_and_routing() -> None:
-    config = Settings(clickup_token=None)
+    config = Settings(clickup_token=None, clickup_sales_list="", clickup_academy_list="")
     with patch("httpx.AsyncClient") as client:
         post = AsyncMock()
         client.return_value.__aenter__.return_value.post = post

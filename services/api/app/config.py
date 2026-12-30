@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +15,11 @@ class Settings(BaseSettings):
     cors_allowed_origins: str = Field(default="http://localhost:3000")
 
     database_url: str = Field(default="sqlite+aiosqlite:///./cyfra_local.db")
+
+    clickup_token: SecretStr | None = None
+    clickup_sales_list: str = ""
+    clickup_academy_list: str = ""
+    clickup_product_list: str = ""
 
     mail_mode: str = Field(default="sandbox")  # sandbox | smtp | disabled
     mail_sandbox_dir: str = Field(default=".sandbox-mail")

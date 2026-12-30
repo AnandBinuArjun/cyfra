@@ -198,3 +198,11 @@ def test_admin_rbac_mfa_and_audit_flow(test_client: tuple[TestClient, Path]) -> 
     assert audit.status_code == 200
     actions = {ev["action"] for ev in audit.json()}
     assert {"leads.list", "leads.update", "leads.export", "leads.delete"}.issubset(actions)
+
+
+def test_csv_keeps_user_submitted_text_literal() -> None:
+    from app.main import _spreadsheet_text
+
+    assert _spreadsheet_text("Example") == "Example"
+    assert _spreadsheet_text(" =1+1") == "' =1+1"
+    assert _spreadsheet_text("+44 123") == "'+44 123"

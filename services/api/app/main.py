@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app import models_phase2  # noqa: F401
 from app.config import Settings, get_settings
 from app.db import Base, engine, get_db
+from app.followup import queue_followup
 from app.mailer import send_acknowledgement_sandbox
 from app.models import AdminAuditEvent, IdempotencyRecord, Lead, MarketingConsent, utcnow
 from app.phase2_4_router import router as phase2_4_router
@@ -227,6 +228,7 @@ async def _handle_public_submission(
 
     await db.commit()
 
+    await queue_followup(app_settings, lead_type, receipt.receipt_id)
     send_acknowledgement_sandbox(
         app_settings,
         receipt_id=lead.id,
@@ -473,6 +475,13 @@ async def update_admin_lead(
     return _to_admin_lead_item(lead, has_consent)
 
 
+def _spreadsheet_text(value: str) -> str:
+    """Keep user-entered values as data when opening exported CSV files."""
+    if value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n")):
+        return "'" + value
+    return value
+
+
 @app.get("/api/v1/admin/leads/export")
 async def export_admin_leads(
     principal: AdminPrincipal = Depends(require_security_admin),
@@ -489,9 +498,9 @@ async def export_admin_leads(
             [
                 row.id,
                 row.lead_type,
-                row.name,
-                row.email,
-                row.organisation,
+                _spreadsheet_text(row.name),
+                _spreadsheet_text(row.email),
+                _spreadsheet_text(row.organisation),
                 row.interest,
                 row.status,
                 row.created_at.isoformat(),

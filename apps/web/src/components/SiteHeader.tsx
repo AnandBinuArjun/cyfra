@@ -16,7 +16,11 @@ const PRIMARY_NAV_IDS = new Set([
   "company",
 ]);
 
-export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" }) {
+export function SiteHeader({
+  initialTheme,
+}: {
+  initialTheme: "light" | "dark";
+}) {
   const [theme, setTheme] = useState(initialTheme);
   function toggleTheme() {
     const next = theme === "light" ? "dark" : "light";
@@ -38,7 +42,9 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
 
   const allSearchItems = useMemo(
     () => [
-      ...MEGA_MENU_GROUPS.flatMap((g) => g.items.map((item) => ({ ...item, group: g.label }))),
+      ...MEGA_MENU_GROUPS.flatMap((g) =>
+        g.items.map((item) => ({ ...item, group: g.label })),
+      ),
       ...CORE_PRODUCTS.map((p) => ({
         label: p.name,
         description: p.description,
@@ -68,13 +74,22 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setMobileOpen(false);
+        setOpenMenuId(null);
+        setSearchOpen(true);
+      }
       if (event.key === "Escape") {
         setOpenMenuId(null);
         setMobileOpen(false);
       }
     };
     const onPointerDown = (event: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
         setOpenMenuId(null);
       }
     };
@@ -86,7 +101,9 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
     };
   }, []);
 
-  const activeGroup: MegaMenuGroup | undefined = primaryGroups.find((g) => g.id === openMenuId);
+  const activeGroup: MegaMenuGroup | undefined = primaryGroups.find(
+    (g) => g.id === openMenuId,
+  );
 
   return (
     <header
@@ -107,7 +124,10 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
       >
         <CyfraLogo size="md" />
 
-        <nav aria-label="Primary navigation" className="hidden min-[1140px]:block">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden min-[1140px]:block"
+        >
           <ul className="flex items-center gap-1">
             {primaryGroups.map((group) => {
               const isOpen = openMenuId === group.id;
@@ -144,6 +164,8 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
               setSearchOpen(true);
             }}
             aria-label="Search CYFRA"
+            aria-keyshortcuts="Control+k Meta+k"
+            title="Search (Ctrl or ⌘ + K)"
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[6px] px-2 text-sm font-semibold text-[#091426] transition-colors duration-150 hover:bg-[#F6F8FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1755B8]"
           >
             <svg
@@ -205,13 +227,19 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
             type="button"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] px-2 text-sm font-semibold text-[#091426] hover:bg-[#F6F8FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1755B8] min-[1140px]:hidden"
           >
             <svg width="22" height="22" aria-hidden="true">
               <path
-                d={mobileOpen ? "M4 4L18 18M18 4L4 18" : "M1 5h20M1 11h20M1 17h20"}
+                d={
+                  mobileOpen
+                    ? "M4 4L18 18M18 4L4 18"
+                    : "M1 5h20M1 11h20M1 17h20"
+                }
                 stroke="currentColor"
                 strokeWidth="2"
               />
@@ -232,14 +260,39 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
                 <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#B51235]">
                   {activeGroup.label}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{activeGroup.summary}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                  {activeGroup.summary}
+                </p>
               </div>
+              <Link
+                className="menu-feature"
+                onClick={() => setOpenMenuId(null)}
+                href={
+                  activeGroup.id === "products"
+                    ? "/products/identity-sentinel"
+                    : activeGroup.id === "company"
+                      ? "/trust"
+                      : activeGroup.id === "academy"
+                        ? "/academy/workshops"
+                        : "/labs"
+                }
+              >
+                <span>Featured</span>
+                {activeGroup.id === "products"
+                  ? "Explore IdentitySentinel"
+                  : activeGroup.id === "company"
+                    ? "Visit the Trust Centre"
+                    : activeGroup.id === "academy"
+                      ? "Compare training options"
+                      : "Build a security checklist"}{" "}
+                →
+              </Link>
               <Link
                 href="/contact"
                 onClick={() => setOpenMenuId(null)}
                 className="mt-6 inline-flex text-xs font-bold text-[#1755B8] hover:underline"
               >
-                Speak with a practitioner &rarr;
+                Plan a consultation &rarr;
               </Link>
             </div>
             <div className="col-span-8 grid grid-cols-2 gap-3">
@@ -260,7 +313,9 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
                       </span>
                     ) : null}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#475569]">{item.description}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                    {item.description}
+                  </p>
                 </Link>
               ))}
             </div>
@@ -331,7 +386,7 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
       >
         <div className="space-y-4">
           <label htmlFor="site-search-input" className="sr-only">
-            Search pages
+            Search pages · Ctrl or ⌘ + K
           </label>
           <input
             id="site-search-input"
@@ -343,7 +398,9 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
           />
           <ul className="max-h-72 space-y-1.5 overflow-y-auto">
             {!filteredSearch.length && (
-              <li role="status">No matches. Try “cloud”, “academy” or “VAPT”.</li>
+              <li role="status">
+                No matches. Try “cloud”, “academy” or “VAPT”.
+              </li>
             )}
             {filteredSearch.map((item) => (
               <li key={item.href + item.label}>
@@ -353,10 +410,16 @@ export function SiteHeader({ initialTheme }: { initialTheme: "light" | "dark" })
                   className="block rounded-[8px] border border-transparent p-2.5 hover:border-[#E2E8F0] hover:bg-[#F6F8FB]"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-[#091426]">{item.label}</span>
-                    <span className="font-mono text-[11px] text-[#475569]">{item.group}</span>
+                    <span className="text-sm font-bold text-[#091426]">
+                      {item.label}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#475569]">
+                      {item.group}
+                    </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-[#475569]">{item.description}</p>
+                  <p className="mt-0.5 text-xs text-[#475569]">
+                    {item.description}
+                  </p>
                 </Link>
               </li>
             ))}

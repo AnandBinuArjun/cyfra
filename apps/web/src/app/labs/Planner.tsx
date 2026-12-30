@@ -37,15 +37,20 @@ const plans = [
     "Check deletion and request handling",
   ],
 ] as const;
-export function Planner() {
-  const [index, choose] = useState(0);
+export function Planner({ initial }: { initial: number }) {
+  const [index, choose] = useState(initial);
   const [done, tick] = useState<string[]>([]);
   const [heading, ...tasks] = plans[index]!;
   const count = tasks.filter((t) => done.includes(t)).length;
   function download() {
-    const lines = [heading, ...tasks.map((t) => (done.includes(t) ? "[x] " : "[ ] ") + t)];
+    const lines = [
+      heading,
+      ...tasks.map((t) => (done.includes(t) ? "[x] " : "[ ] ") + t),
+    ];
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
+    a.href = URL.createObjectURL(
+      new Blob([lines.join("\n")], { type: "text/plain" }),
+    );
     a.download = "CYFRA-plan.txt";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -56,12 +61,16 @@ export function Planner() {
         <p className="kicker">Local planning tool</p>
         <h2>Build a checklist</h2>
         <p>
-          Choose a goal. Mark the work you have completed and download the remaining steps with your
-          progress. Your choices reset when you reload the page.
+          Choose a goal. Mark the work you have completed and download the
+          remaining steps with your progress. Your choices reset when you reload
+          the page.
         </p>
         <label>
           Goal
-          <select value={index} onChange={(e) => choose(Number(e.target.value))}>
+          <select
+            value={index}
+            onChange={(e) => choose(Number(e.target.value))}
+          >
             {plans.map(([title], i) => (
               <option key={title} value={i}>
                 {title}
@@ -74,13 +83,21 @@ export function Planner() {
         <p className="kicker" aria-live="polite">
           {count} of {tasks.length} complete
         </p>
-        <progress max={tasks.length} value={count} aria-label="Tasks completed" />
+        <progress
+          max={tasks.length}
+          value={count}
+          aria-label="Tasks completed"
+        />
         {tasks.map((t) => (
           <label key={t}>
             <input
               type="checkbox"
               checked={done.includes(t)}
-              onChange={(e) => tick(e.target.checked ? [...done, t] : done.filter((v) => v !== t))}
+              onChange={(e) =>
+                tick(
+                  e.target.checked ? [...done, t] : done.filter((v) => v !== t),
+                )
+              }
             />
             {t}
           </label>
